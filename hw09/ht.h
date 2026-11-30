@@ -53,3 +53,5 @@ size_t ht_size(const ht_t *t);
  * Assumes: non-NULL t was created by ht_create and has nbuckets > 0.
  */
 size_t ht_longest_chain(const ht_t *t);
+
+#endif /* HT_H */
