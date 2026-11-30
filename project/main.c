@@ -33,15 +33,14 @@ int main(void) {
     */
 
     _iom361_set_sensor1(60.0f, 40.0f);
-
-    float temp, rh;
-    rc = sensor_read(base, &temp, &rh);
+reading_t r = {0};
+    time_t now = 0;
+    rc = sensor_read(base, now, &r);
     if (rc != 0) {
         fprintf(stderr, "sensor_read failed: %d\n", rc);
         return 1;
     }
 
     printf("Project 23: Grain dryer\n");
-    printf("%.1f C, %.1f %%RH\n", temp, rh);
-    return 0;
+    printf("%.1f C, %.1f %%RH\n", r.temp_c, r.humidity_rh);
 }

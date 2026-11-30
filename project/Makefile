@@ -10,7 +10,7 @@ OBJS = main.o sensor.o fsm.o store.o aux.o report.o iom361_r4.o
 
 # build rule
 dryer: $(OBJS)
-	$(CC) $(CFLAGS) -o $@ $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $(OBJS) -lm
 
 # dependencies: each .o on its .c and every header it includes
 # (make's built-in rule compiles X.c into X.o with $(CC) $(CFLAGS))
