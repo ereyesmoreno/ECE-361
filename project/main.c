@@ -15,6 +15,7 @@
 
 #include "aux.h"
 #include "bitfields.h"
+#include "clock.h"
 #include "fsm.h"
 #include "iom361_r4.h"
 #include "report.h"
@@ -67,14 +68,8 @@ static uint32_t state_rgb_value(state_t st) {
 
 static void print_tick_trace(time_t ts, state_t st, float temp_c,
                              float rh_pct, uint32_t leds, uint32_t status) {
-    struct tm tm_buf;
-    struct tm *tm_ptr = gmtime(&ts);
-    char time_str[20] = "1970-01-01 00:00:00";
-
-    if (tm_ptr != NULL) {
-        tm_buf = *tm_ptr;
-        strftime(time_str, sizeof time_str, "%Y-%m-%d %H:%M:%S", &tm_buf);
-    }
+    char time_str[CLOCK_STR_LEN] = "(no time)";
+    clock_format(ts, time_str, sizeof time_str);   /* UTC, see clock.h */
 
     printf("%s state=%s temp=%.1f rh=%.1f leds=0x%x status=0x%08x\n",
            time_str, fsm_state_name(st), temp_c, rh_pct, leds, status);
@@ -210,7 +205,7 @@ int main(int argc, char *argv[]) {
     if (want_report) {
         report_humidity_moving_avg(st, REPORT_WINDOW_W, stdout);
     } else {
-        printf("dropped=%zu\n", aux_dropped(aux)); /* commands lost to a full queue */
+        printf("dropped=%zu\n", aux_dropped(aux));   /* commands lost to a full queue */
     }
 
     aux_destroy(aux);
