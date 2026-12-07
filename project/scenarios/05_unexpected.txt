@@ -1,0 +1,43 @@
+# Scenario 5: unexpected input
+# Every switch changes at least once in every state. Presses that a state
+# cannot accept wait in the queue; levels a state ignores change nothing.
+start 1791244800                    # 2026-10-06 00:00:00 UTC
+# tick temp    rh      switches
+0       25.0   60.0    0x0     # IDLE
+1       25.0   60.0    0x4     # IDLE: BIN_FULL on (ignored)
+2       25.0   60.0    0x0     # IDLE: BIN_FULL off
+3       25.0   60.0    0x8     # IDLE: BIN_EMPTY on (ignored)
+4       25.0   60.0    0x0     # IDLE: BIN_EMPTY off
+5       25.0   60.0    0x3     # IDLE: LOAD and UNLOAD_CMD together; LOAD first: LOADING
+6       25.0   60.0    0x0     # LOADING: both released (UNLOAD_CMD waits)
+7       25.0   60.0    0x1     # LOADING: LOAD again (waits behind UNLOAD_CMD)
+8       25.0   60.0    0x0
+9       25.0   60.0    0x8     # LOADING: BIN_EMPTY on (ignored)
+10      25.0   60.0    0x0
+11      25.0   60.0    0x4     # LOADING: BIN_FULL on: DRYING
+12      50.0   50.0    0x5     # DRYING: LOAD (waits)
+13      50.0   50.0    0x4
+14      50.0   50.0    0x6     # DRYING: UNLOAD_CMD (waits: queue now full, 4)
+15      50.0   50.0    0x4
+16      50.0   50.0    0xC     # DRYING: BIN_EMPTY on (ignored)
+17      50.0   50.0    0x4
+18      50.0   50.0    0x0     # DRYING: BIN_FULL off (ignored)
+19      50.0   50.0    0x4
+20      50.0   29.0    0x4     # dry: COOLING
+21      50.0   29.0    0x5     # COOLING: LOAD, dropped (queue full)
+22      50.0   29.0    0x4
+23      50.0   29.0    0x6     # COOLING: UNLOAD_CMD, dropped
+24      50.0   29.0    0x4
+25      50.0   29.0    0xC     # COOLING: BIN_EMPTY on (ignored)
+26      50.0   29.0    0x4
+27      50.0   29.0    0x0     # COOLING: BIN_FULL off (ignored)
+28      50.0   29.0    0x4
+29      29.0   29.0    0x4     # cool: IDLE, then UNLOAD_CMD (front) is served
+31      29.0   29.0    0x5     # UNLOAD: LOAD (waits)
+32      29.0   29.0    0x4
+33      29.0   29.0    0x6     # UNLOAD: UNLOAD_CMD, dropped (queue full)
+34      29.0   29.0    0x4
+35      29.0   29.0    0x0     # UNLOAD: BIN_FULL off
+36      29.0   29.0    0x4     # UNLOAD: BIN_FULL on (ignored)
+37      29.0   29.0    0x8     # UNLOAD: BIN_EMPTY on: IDLE, then LOAD is served
+38      29.0   29.0    0x0     # LOADING

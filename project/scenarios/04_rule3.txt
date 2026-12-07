@@ -1,0 +1,17 @@
+# Scenario 4: rule 3, overheat
+# Above 75.0 C while DRYING: burner off, back to IDLE. The heat then clears;
+# the dryer stays in IDLE (grain still in the bin) until a new LOAD. The bin
+# is already full when LOAD comes (a silent case: LOADING for one tick, then
+# DRYING).
+start 1791244800                    # 2026-10-06 00:00:00 UTC
+# tick temp    rh      switches
+0       25.0   60.0    0x0
+1       25.0   60.0    0x1     # LOAD
+2       25.0   60.0    0x4     # bin full: DRYING, burner on
+3       70.0   55.0    0x4     # hot: burner off (>= 60), still DRYING
+4       75.1   55.0    0x4     # above 75.0: rule 3, IDLE, all off
+5       80.0   55.0    0x4     # still hot: stays IDLE
+6       50.0   55.0    0x4     # cleared: stays IDLE
+8       50.0   55.0    0x5     # LOAD with the bin already full
+9       50.0   55.0    0x4     # BIN_FULL: DRYING, burner on
+10      50.0   55.0    0x4

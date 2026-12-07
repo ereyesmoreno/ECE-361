@@ -209,6 +209,8 @@ int main(int argc, char *argv[]) {
 
     if (want_report) {
         report_humidity_moving_avg(st, REPORT_WINDOW_W, stdout);
+    } else {
+        printf("dropped=%zu\n", aux_dropped(aux)); /* commands lost to a full queue */
     }
 
     aux_destroy(aux);

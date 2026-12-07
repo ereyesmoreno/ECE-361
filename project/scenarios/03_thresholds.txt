@@ -1,0 +1,23 @@
+# Scenario 3: every threshold at exactly its value
+# Decisions (SPEC.md): "below" is strict (<), "at or above" is >=, "above" is
+# strict (>). So: burner on at 57.9 but not at 58.0 (it holds); off at 60.0;
+# 75.0 is not overheat; 30.0 %RH does not end drying, 29.9 does; 30.0 C does
+# not end cooling, 29.9 does.
+start 1791244800                    # 2026-10-06 00:00:00 UTC
+# tick temp    rh      switches
+0       25.0   60.0    0x0
+1       25.0   60.0    0x1     # LOAD
+2       25.0   60.0    0x4     # bin full: DRYING
+3       57.9   60.0    0x4     # below 58.0: burner on
+4       58.0   60.0    0x4     # exactly 58.0: holds (still on)
+5       59.9   60.0    0x4     # holds on
+6       60.0   60.0    0x4     # exactly 60.0: burner off
+7       59.9   60.0    0x4     # holds off
+8       58.0   60.0    0x4     # exactly 58.0: holds off
+9       57.9   60.0    0x4     # below 58.0: on again
+10      75.0   60.0    0x4     # exactly 75.0: not overheat, burner off (>= 60)
+11      59.0   30.0    0x4     # exactly 30.0 %RH: still drying
+12      59.0   29.9    0x4     # below 30: COOLING
+13      30.0   29.9    0x4     # exactly 30.0 C: still cooling
+14      29.9   29.9    0x4     # below 30.0: IDLE
+15      29.9   29.9    0x4

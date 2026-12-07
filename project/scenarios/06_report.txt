@@ -1,0 +1,15 @@
+# Scenario 6: report (run with --report)
+# 51 readings, W = 30. Humidity steps down 10 %RH every 10 ticks:
+# 60 (ticks 0-9), 50 (10-19), 40 (20-29), 30 (30-39), 20 (40-50).
+# Readings 1-29: fewer than W, so nothing is printed.
+# Reading 30 (exactly W): avg of 60,50,40 x10 = 50.00.
+# Reading 40 (window slid by 10): avg of 50,40,30 x10 = 40.00.
+# Reading 50: avg of 40,30,20 x10 = 30.00.
+start 1791244800                    # 2026-10-06 00:00:00 UTC
+# tick temp    rh      switches
+0       25.0   60.0    0x0
+10      25.0   50.0    0x0
+20      25.0   40.0    0x0
+30      25.0   30.0    0x0
+40      25.0   20.0    0x0
+50      25.0   20.0    0x0

@@ -1,0 +1,30 @@
+# Scenario 2: full queue
+# Five commands are pressed during DRYING, where the dryer accepts none.
+# The first four wait (UNLOAD, LOAD, UNLOAD, LOAD); the fifth is dropped
+# and counted. The four are then served in order once the dryer can
+# accept each one.
+start 1791244800                    # 2026-10-06 00:00:00 UTC
+# tick temp    rh      switches
+0       25.0   60.0    0x0
+1       25.0   60.0    0x1     # LOAD: start the first batch
+2       25.0   60.0    0x0
+3       25.0   60.0    0x4     # bin full: DRYING
+4       59.0   50.0    0x6     # 1st: UNLOAD_CMD (waits)
+5       59.0   50.0    0x4
+6       59.0   50.0    0x5     # 2nd: LOAD (waits)
+7       59.0   50.0    0x4
+8       59.0   50.0    0x6     # 3rd: UNLOAD_CMD (waits)
+9       59.0   50.0    0x4
+10      59.0   50.0    0x5     # 4th: LOAD (waits, queue full)
+11      59.0   50.0    0x4
+12      59.0   50.0    0x6     # 5th: UNLOAD_CMD, dropped and counted
+13      59.0   50.0    0x4
+14      59.0   29.0    0x4     # dry: COOLING
+15      29.0   29.0    0x4     # cool: IDLE, then 1st (UNLOAD) is served
+17      29.0   29.0    0x8     # bin empty: IDLE, then 2nd (LOAD) is served
+19      29.0   29.0    0x4     # bin full: DRYING
+20      59.0   29.0    0x4     # already dry: COOLING
+21      29.0   29.0    0x4     # cool: IDLE, then 3rd (UNLOAD) is served
+23      29.0   29.0    0x8     # bin empty: IDLE, then 4th (LOAD) is served
+25      29.0   29.0    0x0     # LOADING, bin not full yet
+26      29.0   29.0    0x0

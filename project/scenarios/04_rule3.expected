@@ -1,0 +1,12 @@
+2026-10-06 00:00:00 state=IDLE temp=25.0 rh=60.0 leds=0x0 status=0x00000000
+2026-10-06 00:00:01 state=LOADING temp=25.0 rh=60.0 leds=0x1 status=0x00000009
+2026-10-06 00:00:02 state=DRYING temp=25.0 rh=60.0 leds=0x6 status=0x00000072
+2026-10-06 00:00:03 state=DRYING temp=70.0 rh=55.0 leds=0x4 status=0x00000062
+2026-10-06 00:00:04 state=IDLE temp=75.1 rh=55.0 leds=0x0 status=0x00000040
+2026-10-06 00:00:05 state=IDLE temp=80.0 rh=55.0 leds=0x0 status=0x00000040
+2026-10-06 00:00:06 state=IDLE temp=50.0 rh=55.0 leds=0x0 status=0x00000040
+2026-10-06 00:00:07 state=IDLE temp=50.0 rh=55.0 leds=0x0 status=0x00000040
+2026-10-06 00:00:08 state=LOADING temp=50.0 rh=55.0 leds=0x1 status=0x00000049
+2026-10-06 00:00:09 state=DRYING temp=50.0 rh=55.0 leds=0x6 status=0x00000072
+2026-10-06 00:00:10 state=DRYING temp=50.0 rh=55.0 leds=0x6 status=0x00000072
+dropped=0
