@@ -1,17 +1,19 @@
 /*
  * fsm.c: ECE 361, Fall 2026, Project 23: Grain dryer
- *
- * Implementation of the fsm module. See fsm.h. Stub for HW2: no functions yet.
- */
-/*
- * fsm.c: ECE 361, Fall 2026, Project 23: Grain dryer
- * Implements the grain dryer state machine via a 2D transition table
- * indexed by [state][event], with no chains of if statements.
+ * The transitions are a 2D table indexed by [state][event], so fsm_step has
+ * no if-chain. fsm_select_event turns one tick's readings, switches and
+ * queued command into the single event to feed it, by priority; fsm_burner
+ * is the rule 2 burner hysteresis, which never changes the state.
  */
 
 #include "fsm.h"
 #include <stddef.h>
 
+#define BURNER_ON_C     58.0f /* rule 2: burner turns on below this (C) */
+#define BURNER_OFF_C    60.0f /* rule 2: burner turns off at or above this (C) */
+#define OVERTEMP_C      75.0f /* rule 3: overheat emergency above this (C) */
+#define DRY_DONE_RH     30.0f /* rule 2: drying ends when humidity is below this (%RH) */
+#define COOL_DONE_C     30.0f /* rule 2: cooling ends when temperature is below this (C) */
 typedef struct {
     state_t next;
     action_t act;
@@ -93,4 +95,53 @@ const char *fsm_state_name(state_t s) {
         return "UNKNOWN";
     }
     return names[s];
+}
+
+bool fsm_burner(state_t s, float temp_c, bool was_on) {
+    if (s != STATE_DRYING) {
+        return false;
+    }
+    if (temp_c < BURNER_ON_C) {
+        return true;
+    }
+    if (temp_c >= BURNER_OFF_C) {
+        return false;
+    }
+    return was_on;
+}
+
+event_t fsm_select_event(state_t s, float temp_c, float rh_pct,
+                         bool bin_full, bool bin_empty,
+                         bool has_cmd, event_t cmd) {
+    if (temp_c > OVERTEMP_C) {
+        return EV_OVERHEAT;
+    }
+
+    if (s == STATE_DRYING) {
+        if (rh_pct < DRY_DONE_RH) {
+            return EV_DRY_DONE;
+        }
+        return EV_NONE;
+    }
+
+    if (s == STATE_COOLING) {
+        if (temp_c < COOL_DONE_C) {
+            return EV_COOL_DONE;
+        }
+        return EV_NONE;
+    }
+
+    if (s == STATE_LOADING && bin_full) {
+        return EV_BIN_FULL;
+    }
+
+    if (s == STATE_UNLOAD && bin_empty) {
+        return EV_BIN_EMPTY;
+    }
+
+    if (has_cmd) {
+        return cmd;
+    }
+
+    return EV_NONE;
 }
