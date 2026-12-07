@@ -32,10 +32,9 @@ void aux_destroy(aux_queue_t *q);
 
 /*
  * Takes: q, pointer to command queue, and command event cmd.
- * Returns: 0 if enqueued; -1 if q is NULL, cmd is not EV_LOAD or
- *          EV_UNLOAD_CMD, or cmd is already waiting in q (none counted as
- *          dropped); -1 if the queue is full, and then cmd is dropped and
- *          counted.
+ * Returns: 0 if enqueued; -1 if q is NULL or cmd is not EV_LOAD or
+ *          EV_UNLOAD_CMD (neither is counted as dropped); -1 if the queue is
+ *          full (AUX_CAPACITY waiting), and then cmd is dropped and counted.
  * Assumes: non-NULL q was created by aux_create.
  */
 int aux_enqueue(aux_queue_t *q, event_t cmd);

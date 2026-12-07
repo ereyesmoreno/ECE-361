@@ -42,15 +42,7 @@ int aux_enqueue(aux_queue_t *q, event_t cmd)
     {
         return -1;
     }
-    for (size_t i = 0; i < q->count; i++)
-    {
-        size_t idx = (q->head + i) % AUX_CAPACITY;
-        if (q->buf[idx] == cmd)
-        {
-            return -1;
-        }
-    }
-    if (q->count == AUX_CAPACITY)
+    if (aux_is_full(q))
     {
         q->dropped++;
         return -1;
